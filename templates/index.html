@@ -1,0 +1,39 @@
+{% extends 'base.html'%}
+
+{% block conteudo %}
+<h1>Biblioteca</h1>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;" border="1">
+    <thead>
+        <tr>
+            {% for key in biblioteca[0].keys() %}
+            <th style="padding: 8px;">{{ key.upper().replace("_", " ") }}</th>
+            {% endfor %}
+            <th style="padding: 8px;">AÇÕES</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in biblioteca %}
+        <tr>
+            {% for value in item.values() %}
+            <td style="padding: 8px;">{{ value }}</td>
+            {% endfor %}
+            <td style="padding: 8px; display: flex; gap: 5px;">
+                <form action="/biblioteca" method="post" onsubmit="return confirm('Confirmar Exclusão?')" style="display:inline">
+                    <input type="hidden" name="acao" value="deletar">
+                    <input type="hidden" name="isbn" value="{{ item.isbn }}">
+                    <button type="submit" class="btn-Danger" style="background-color: red; color: white;">EXCLUIR</button>
+                </form>
+                
+                <form action="/biblioteca/alterar/{{ item.isbn }}" method="get" style="display:inline">
+                    <button type="submit" class="btn-Warning" style="background-color: yellow;">ALTERAR</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock conteudo %}
+
+<style>
+</style>

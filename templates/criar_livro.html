@@ -1,0 +1,19 @@
+{% extends 'base.html'%}
+
+{% block conteudo %}
+<h1>Colocar livro</h1>
+
+<form action="/biblioteca/criar" method="POST">
+    <label for="">ISBN:<input type="text" name="isbn"></label>
+    <label for="">Titulo:<input type="text" name="titulo"></label>
+    <label for="">Autor:<input type="text" name="autor"></label>
+    <label for="">Genero:<input type="text" name="genero"></label>
+    <label for="">Ano de Publicacao:<input type="text" name="ano_publicacao"></label>
+    <label for="">Editora:<input type="text" name="editora"></label>
+    <label for="">Paginas:<input type="text" name="paginas"></label>
+    <label for="">Status:<input type="text" name="status"></label>
+    <label for="">Localizacao:<input type="text" name="localizacao"></label>
+
+    <button type="submit">Salvar Livro</button>
+</form>
+{% endblock conteudo%}

@@ -1,0 +1,19 @@
+{% extends 'base.html'%}
+
+{% block conteudo %}
+<h1>Alterar Livro</h1>
+<form action="/biblioteca/alterar/{{ livro.isbn }}" method="POST">
+    <label>ISBN: <input type="text" name="isbnA" value="{{ livro.isbn }}"></label><br>
+    <label>Título: <input type="text" name="tituloA" value="{{ livro.titulo }}"></label><br>
+    <label>Autor: <input type="text" name="autorA" value="{{ livro.autor }}"></label><br>
+    <label>Gênero: <input type="text" name="generoA" value="{{ livro.genero }}"></label><br>
+    <label>Ano de Publicação: <input type="text" name="ano_publicacaoA" value="{{ livro.ano_publicacao }}"></label><br>
+    <label>Editora: <input type="text" name="editoraA" value="{{ livro.editora }}"></label><br>
+    <label>Páginas: <input type="text" name="paginasA" value="{{ livro.paginas }}"></label><br>
+    <label>Status: <input type="text" name="statusA" value="{{ livro.status }}"></label><br>
+    <label>Localização: <input type="text" name="localizacaoA" value="{{ livro.localizacao }}"></label><br>
+    
+    <button type="submit">Salvar Alterações</button>
+</form>
+<a href="/"><button>Voltar</button></a>
+{% endblock conteudo%}
